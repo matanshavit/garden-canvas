@@ -8,37 +8,56 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A high-performance canvas application built with Three.js and React Three Fiber that demonstrates smooth 60+ FPS performance while rendering hundreds of interconnected nodes. The app focuses on visual node management, content embedding, and real-time collaboration.
 
+## Project Structure
+
+```
+garden-canvas/
+├── packages/
+│   ├── frontend/        # React + Three.js app (port 3000)
+│   ├── backend/         # Node.js API server (port 3001, future)
+│   └── shared/          # Shared TypeScript types and utilities
+├── package.json         # Root workspace configuration
+└── pnpm-workspace.yaml  # pnpm workspace setup
+```
+
 ## Tech Stack
 
 - **Frontend**: React + TypeScript + Vite (port 3000)
 - **3D Graphics**: Three.js + React Three Fiber (@react-three/fiber)
 - **State Management**: Zustand
-- **Package Manager**: pnpm
+- **Package Manager**: pnpm (workspace setup)
 - **Backend**: Node.js + TypeScript (port 3001, future)
+- **Shared**: Common types and utilities
 - **Storage**: LocalStorage → Database + Real-time (future)
 
 ## Development Commands
 
+Run all commands from the root directory:
+
 ```bash
-# Install dependencies
+# Install all workspace dependencies
 pnpm install
 
-# Start development server
+# Start frontend development server
 pnpm dev
 
-# Build for production
+# Start backend server (future)
+pnpm dev:backend
+
+# Build all packages
 pnpm build
 
-# Preview production build
-pnpm preview
+# Build specific package
+pnpm build:frontend
+pnpm build:backend
 
-# Run linting
+# Run linting across workspace
 pnpm lint
 
-# Run type checking
+# Run type checking across workspace
 pnpm typecheck
 
-# Run tests
+# Run tests across workspace
 pnpm test
 ```
 
@@ -68,16 +87,20 @@ pnpm test
 ## Key Components Structure
 
 ```
-src/
-├── components/
-│   ├── Canvas/          # Three.js canvas and camera controls
-│   ├── Node/            # Node rendering and interaction logic
-│   ├── Connection/      # Edge/connection rendering
-│   └── Performance/     # FPS monitor and performance UI
-├── stores/              # Zustand stores for state management
-├── hooks/               # Custom React hooks
-├── utils/               # Performance utilities and helpers
-└── types/               # TypeScript type definitions
+packages/
+├── frontend/src/
+│   ├── components/
+│   │   ├── Canvas/      # Three.js canvas and camera controls
+│   │   ├── Node/        # Node rendering and interaction logic
+│   │   ├── Connection/  # Edge/connection rendering
+│   │   └── Performance/ # FPS monitor and performance UI
+│   ├── stores/          # Zustand stores for state management
+│   ├── hooks/           # Custom React hooks
+│   └── utils/           # Performance utilities and helpers
+├── backend/src/         # API routes and server logic (future)
+└── shared/src/
+    ├── types/           # Shared TypeScript interfaces
+    └── utils/           # Common utilities
 ```
 
 ## Development Workflow
